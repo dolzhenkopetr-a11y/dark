@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сборник статей</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#/">📚 Сборник статей</a>
+  <div class="topbar-search">
+    <input id="searchInput" type="search" placeholder="Поиск статей…" autocomplete="off">
+  </div>
+  <div class="topbar-actions" id="topbarActions"></div>
+</header>
+<main id="app" class="container"></main>
+<footer class="footer">Сборник статей · данные хранятся на сервере автора</footer>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Пример конфига Cloudflared для ПОСТОЯННОГО адреса.
+# Инструкция — в README.md, раздел "Постоянный адрес".
+# Скопируй в ~/.cloudflared/config.yml и подставь свои значения.
+tunnel: ВСТАВЬ_ID_ТУННЕЛЯ
+credentials-file: /путь/к/.cloudflared/ВСТАВЬ_ID_ТУННЕЛЯ.json
+ingress:
+  - hostname: твой-поддомен.example.com
+    service: http://localhost:3000
+  - service: http_status:404

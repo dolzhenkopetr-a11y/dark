@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DARK • ИИ — шахматы против компьютера</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🤖</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">DARK<span class="dot">.</span> ИИ</div>
+    <nav class="nav">
+      <a href="/">← На главную</a>
+    </nav>
+    <div class="spacer"></div>
+    <span class="badge" id="conn-pill"><span class="dot-live"></span> онлайн</span>
+  </header>
+
+  <div class="wrap">
+    <section class="card">
+      <h2>Шахматы против ИИ</h2>
+      <p class="muted">Ты — белые. Компьютер думает пару секунд и отвечает. Ходы мгновенно подсвечиваются.</p>
+      <div class="board-area">
+        <div>
+          <div id="board" class="board"></div>
+        </div>
+        <div class="side">
+          <div class="turn-banner" id="turn-banner"></div>
+          <div class="status-pill" id="ai-status">ИИ готов</div>
+          <div class="sep"></div>
+          <button class="btn primary full" id="new-btn">Новая игра</button>
+          <button class="btn ghost full" id="home-btn" style="margin-top:8px">Вернуться на главную</button>
+          <div class="sep"></div>
+          <p class="muted small">Кликни свою фигуру, чтобы увидеть варианты хода.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/boardui.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/ai.js"></script>
+</body>
+</html>

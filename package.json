@@ -1,0 +1,22 @@
+{
+  "name": "dark-chess-checkers",
+  "version": "1.0.0",
+  "description": "Dark themed online chess & checkers with matchmaking, accounts, avatars, AI mode and dynamic cloudflared tunnel URL support.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "set-url": "node admin.js set-url",
+    "maintenance": "node admin.js maintenance",
+    "online": "node admin.js online",
+    "status": "node admin.js status"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "chess.js": "0.13.4",
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  }
+}

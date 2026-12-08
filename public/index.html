@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DARK — шахматы и шашки онлайн</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>♛</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">DARK<span class="dot">.</span></div>
+    <nav class="nav">
+      <a href="/" id="nav-play">Играть</a>
+      <a href="/ai.html">Против ИИ</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="profile" id="profile"></div>
+    <button class="gear" id="gearBtn" title="Админ-панель">⚙</button>
+  </header>
+
+  <div class="wrap">
+    <!-- AUTH -->
+    <section id="auth-section" class="card">
+      <div class="row">
+        <div class="col">
+          <h2>Вход</h2>
+          <label>Логин</label>
+          <input type="text" id="login-login" placeholder="логин" autocomplete="username" />
+          <label>Пароль</label>
+          <input type="password" id="login-pass" placeholder="пароль" autocomplete="current-password" />
+          <div style="height:12px"></div>
+          <button class="btn primary full" id="login-btn">Войти</button>
+        </div>
+        <div class="col">
+          <h2>Регистрация</h2>
+          <label>Логин (от 3 символов)</label>
+          <input type="text" id="reg-login" placeholder="логин" autocomplete="username" />
+          <label>Пароль (от 4 символов)</label>
+          <input type="password" id="reg-pass" placeholder="пароль" autocomplete="new-password" />
+          <div style="height:12px"></div>
+          <button class="btn accent2 full" id="reg-btn">Создать аккаунт</button>
+        </div>
+      </div>
+      <p class="muted small">Чтобы играть онлайн, нужен аккаунт. Против ИИ можно и без регистрации.</p>
+    </section>
+
+    <!-- LOBBY -->
+    <section id="lobby-section" class="card hidden">
+      <h2>Выбери режим</h2>
+      <p class="muted">Игроки в шахматы и в шашки ищутся отдельно — тебя не закинет не туда.</p>
+      <div class="row">
+        <div class="mode-card active" data-mode="chess">
+          <div class="ico">♛</div>
+          <h3>Шахматы</h3>
+          <p class="muted small">Все правила FIDE. Подсветка ходов, мат, пат, превращение.</p>
+        </div>
+        <div class="mode-card" data-mode="checkers">
+          <div class="ico">⚫</div>
+          <h3>Шашки</h3>
+          <p class="muted small">Английские шашки. Обязательное взятие, дамки, мульти-взятия.</p>
+        </div>
+      </div>
+      <div style="height:18px"></div>
+      <button class="btn primary big" id="play-btn">⚔ Найти соперника</button>
+      <div id="searching" class="hidden" style="margin-top:14px">
+        <div class="spinner" style="margin:8px auto"></div>
+        <p class="center muted" id="searching-text">Ищем соперника… может занять минуту, а может десять — но найдём.</p>
+        <button class="btn ghost" id="cancel-btn">Отмена</button>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="game-section" class="card hidden">
+      <div class="board-area">
+        <div>
+          <div id="board" class="board"></div>
+        </div>
+        <div class="side">
+          <div class="opp" id="opp-info"></div>
+          <div class="turn-banner" id="turn-banner"></div>
+          <div class="status-pill" id="conn-pill"><span class="dot-live"></span> онлайн</div>
+          <div class="sep"></div>
+          <button class="btn danger full" id="resign-btn">Сдаться</button>
+          <button class="btn ghost full" id="leave-btn" style="margin-top:8px">Выйти в лобби</button>
+          <div class="sep"></div>
+          <p class="muted small" id="game-hint">Кликни свою фигуру, чтобы увидеть куда можно сходить.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ADMIN MODAL -->
+  <div class="modal hidden" id="admin-modal">
+    <div class="box card">
+      <h2>Админ-панель</h2>
+      <p class="muted small">Сюда вставляешь НОВЫЙ временный cloudflared IP — и все, кто зайдёт, сразу переключатся на него.</p>
+      <label>Admin key</label>
+      <input type="text" id="admin-key" placeholder="darkadmin" />
+      <label>Backend URL (оставь пустым = текущий сайт)</label>
+      <input type="text" id="admin-url" placeholder="https://xxx.trycloudflare.com" />
+      <button class="btn full" id="admin-use-origin" style="margin-top:8px">Использовать текущий URL сайта</button>
+      <label>Статус</label>
+      <select id="admin-status">
+        <option value="online">online</option>
+        <option value="maintenance">maintenance</option>
+      </select>
+      <label>Сообщение (показывается если сайт недоступен)</label>
+      <input type="text" id="admin-message" placeholder="Сайт на тех работах. IP: ..." />
+      <div style="height:14px"></div>
+      <button class="btn primary full" id="admin-apply">Применить</button>
+      <button class="btn ghost full" id="admin-close" style="margin-top:8px">Закрыть</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/checkers.js"></script>
+  <script src="/js/boardui.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

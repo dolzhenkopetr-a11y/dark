@@ -1,0 +1,16 @@
+{
+  "name": "darkboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dark real-time chess and draughts club",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "set-tunnel": "node scripts/set-tunnel.js"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  }
+}
